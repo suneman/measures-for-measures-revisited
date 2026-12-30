@@ -23,6 +23,8 @@ have different citation records. That can be tested without deciding what qualit
 
 ## The data
 
+The tables are on Zenodo: [10.5281/zenodo.25790092](https://doi.org/10.5281/zenodo.25790092).
+
 Every record in [INSPIRE](https://inspirehep.net) as of 24 December 2026: 1.9 million records and
 45.7 million citations. The analysis uses 156,669 articles in high-energy theory with at most ten
 authors, and the 3,086 authors with 25 or more of them. A paper's citations are counted for its
@@ -71,7 +73,7 @@ in the post to a file in `results/`.
 Needs [uv](https://docs.astral.sh/uv/); each script declares its own dependencies.
 
 ```
-# 1. get the tables (about 200 MB) from Zenodo into data/, see data/README.md
+# 1. get the tables (about 200 MB) from https://doi.org/10.5281/zenodo.25790092 into data/
 # 2. every number and figure, in about a minute:
 make
 ```

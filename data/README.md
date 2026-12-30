@@ -1,6 +1,6 @@
 # Data
 
-The tables are not in git. Download them from Zenodo (DOI to be added) and put them here.
+The tables are not in git. Download them from Zenodo, https://doi.org/10.5281/zenodo.25790092, and put them here.
 
 Source: the INSPIRE literature database, https://inspirehep.net, downloaded through its public
 API from 24 December 2026 with `code/fetch_inspire.py`. INSPIRE's metadata is CC0, and so are these
