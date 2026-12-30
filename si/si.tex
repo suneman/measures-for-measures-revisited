@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,parskip}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\file}[1]{\texttt{#1}}
+\title{Measures for measures, revisited\\[4pt]\large Supplementary information for the blog post\\
+``Nostalgia, citations, and the $h$-index''}
+\author{Sune Lehmann\thanks{Analysis and code written together with Claude (Anthropic). Post:
+\url{https://sunelehmann.com/blog/measures-for-measures/}. Code:
+\url{https://github.com/suneman/measures-for-measures-revisited}.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+This document gives the details behind the post: the data, the choices made on the way, and what
+happens to the results when the choices are made differently. Section~\ref{sec:trace} lists every
+number in the post with the file it comes from. All numbers here are produced by the code in the
+repository; \file{make} runs everything in under a minute from the deposited tables.
+
+\section{Data}
+
+The source is INSPIRE (\url{https://inspirehep.net}), the literature database of high-energy
+physics. Its metadata is released under CC0. We downloaded every record through the public API from
+24 December 2026 (\file{code/fetch\_inspire.py}): 1,913,104 records and the 45,745,387 references
+between them. For the 239,604 records tagged \emph{Theory-HEP} we also took the authors.
+
+\textbf{Papers.} The analysis uses records tagged Theory-HEP, of document type \emph{article}, with
+at most ten authors: 200,535 papers. Only 251 theory articles have more than ten authors. Citations
+are counted for the first five years, so papers dated after mid-2021 are left out, which leaves
+156,669.
+
+\textbf{Citations.} A paper's count, $c_5$, is the number of INSPIRE records of any kind that cite
+it within five years of its date. A date known only to the year or month is placed in the middle of
+it. Counts are rebuilt from the reference lists; over all years they equal INSPIRE's own counts for
+99.3\% of the papers and are within one for all of them. Of the citations within five years, 72\%
+come from other theory papers.
+
+\textbf{Authors.} An author is an INSPIRE author identifier. Of 540,741 authorships on theory
+papers, two have no identifier and are dropped. This gives 49,612 authors, of whom 7,750 have ten
+or more papers, 3,086 have 25 or more, 1,242 have 50 or more and 275 have 100 or more. The post
+uses the 3,086, with 169,015 author--paper pairs (106,396 different papers).
+
+The deposited tables hold no names. Two things derived from the name are kept: the first letter of
+the surname, and a number shared by all authorships with the same surname and first initial
+(Section~\ref{sec:names}).
+
+\section{Taking the year out}\label{sec:year}
+
+Papers from different years collect different numbers of citations: the field has grown, and so
+have reference lists. In the post every paper is therefore compared with the papers of its own
+year. A paper is ranked among the papers of its calendar year (ties in random order; years before
+the first year with 500 papers are joined), and it gets the citation count that this rank has when
+all years are pooled. So a count of 65 means ``as rare as 65 citations is over all years''. The
+ordering of papers within a year is kept, and every year has the same distribution of counts.
+
+Table~\ref{tab:choices} shows three alternatives: plain counts, the count divided by the mean of
+its year, and ranking within papers of the same year \emph{and} number of authors (1, 2, 3, 4--10).
+
+\section{The measures}
+
+For an author with $N$ papers and citation counts $c_1,\dots,c_N$ (year out):
+\begin{itemize}\setlength\itemsep{0pt}
+\item \emph{Surname}: the first letter of the surname. The control that should fail.
+\item \emph{Papers per year}: $N$ divided by the years from first to last paper, plus one.
+\item \emph{$h$-index}: the largest $h$ with $h$ papers of at least $h$ citations each.
+\item \emph{$h$ / career years}: the version tested in 2006.
+\item \emph{Best paper}: $\max_i c_i$. \quad \emph{Median}, \emph{Average}: of the $c_i$.
+\end{itemize}
+The $h$-index is computed from five-year counts with the year out, like every other measure, so it
+is not the number a database shows.
+
+\section{The test}\label{sec:test}
+
+Authors are sorted by a measure and cut into ten groups of equal size (ties in random order).
+Citation counts are sorted into 12 classes that double in width: 0, 1, 2, 3--4, 5--8, \dots,
+257--512, 513 and up. For group $g$, $P(k\mid g)$ is the share of its members' papers in class $k$.
+To keep every probability above zero, five papers distributed like all papers together are added to
+each group.
+
+For an author with $n_k$ papers in class $k$, Bayes' theorem with the same prior for every group
+gives
+\[
+P(g\mid \{n_k\}) = \frac{\prod_k P(k\mid g)^{n_k}}{\sum_{g'}\prod_k P(k\mid g')^{n_k}} .
+\]
+This treats an author's papers as independent draws from one distribution. The post flags that as
+an assumption; it is the subject of the next posts.
+
+An author is never placed with distributions that their own papers helped to build: authors are
+split into ten folds, and the distributions used for a fold come from the other nine. In 2006 this
+was not done. The matrix of the post is
+\[
+T_{rg} = \frac{1}{|A_r|}\sum_{a\in A_r} P(g\mid \text{papers of } a),
+\]
+with $A_r$ the authors that the measure put in group $r$. The summary number is the mean of the
+diagonal: of 100 authors, how many end up in the group they came from. Chance is 10. The folds and
+the order of ties are drawn 20 times and averaged; the standard deviation of the diagonal over the
+20 draws is at most 0.3 for every number in this document. We also give the number used in 2006,
+$S$, the entropy of the rows of $T$ divided by $\log_2 10$ (lower is better).
+
+\begin{table}[h]\centering
+\input{table_main}
+\caption{The test as in the post: 3,086 authors with 25 or more papers, five-year citations, year
+out. Of 100 authors, how many Bayes puts in their own decile, a neighbouring one, or further away.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=.92\textwidth]{../figures/matrices.pdf}
+\caption{The matrices $T$. The area of a square is the average probability; the diagonal is dark.}
+\end{figure}
+
+With a surname, 10.0 of 100 land in their own group and 16.6 next door; pure chance would give 10
+and 18. The first and last groups of the alphabet do a little better than chance (15 and 20 on the
+diagonal): surnames differ between countries, and so do citation habits.
+
+In 2006 the values of $S$ were: first initial 0.998, papers per year 0.919, $h$ / career years
+0.855, best paper 0.583, average 0.509, median 0.489. The order is the same now, except that
+average and median, a tie then and now, have changed places.
+
+\section{Other choices}
+
+\begin{table}[h]\centering\small
+\input{table_choices}
+\caption{The diagonal of $T$ (authors of 100 who end up in their own decile; chance is 10) when one
+choice at a time is changed. $^{*}$Only self-citations from theory papers can be removed.}
+\label{tab:choices}
+\end{table}
+
+\textbf{The year.} However the year is treated, the order is surname, papers per year, the two
+versions of $h$, best paper, and then median and average close together. Median and average are
+within two points of each other in 10 of the 12 rows, and which of them is ahead changes from row
+to row. We call it a tie.
+
+\textbf{Topic.} Some subjects are cited more than others. Each paper is given a topic from what it
+cites: the matrix of papers by cited papers (references to the authors' own papers removed),
+tf-idf weighted, reduced to 50 dimensions, and clustered with $k$-means into 100 topics
+(\file{code/build\_topics.py}); 92\% of the papers can be placed this way, and the rest get their
+INSPIRE category. The year-adjusted count is then ranked once more among papers of the same topic
+from neighbouring years. As a control, the same is done with topic labels dealt at random within
+each year; that row shows what the extra step costs by itself (two points at most). With the topic
+out, average and median fall from 55 and 53 to 44 and 46, and $h$ from 29 to 25. So about a fifth of what
+the best measures pick up is which subject somebody works on. The order of the measures holds, with
+median and average again tied.
+
+\textbf{Five years or all citations.} The 2006 paper counted all citations up to the day of the
+download. With all citations (year out) the average loses four points and the median none; the
+ten-year window gives the same picture as five years, on the smaller set of authors whose papers are
+old enough.
+
+\textbf{Self-citations.} They are in. Of the five-year citations that come from theory papers,
+22\% share an author with the paper they cite. Authors were only downloaded for theory papers, so
+only these can be removed (72\% of all citations come from theory papers). Removing them changes no
+measure by more than five points and not the order.
+
+\textbf{How many papers.} With 10 or more papers, average, median and $h$ do worse, and with 50 or more
+they do better, as they should: there is less, or more, to go on.
+
+\subsection{Several authors}\label{sec:coauthors}
+
+In this field teams are small: of the author--paper pairs, 15\% are single-author papers, 32\% have
+two authors, 29\% three and 24\% four to ten. We check in three ways whether sharing credit matters.
+
+First, ``year and team size out'' in Table~\ref{tab:choices}, where a paper is only compared with
+papers of the same year and number of authors. Nothing moves by more than four points.
+
+Second and third, each paper is counted in proportion to the author's credit for it, both in the
+record that Bayes reads and in the average: either $1/(\text{number of authors})$, or the share of
+Shen and Barab\'asi (PNAS 2014), in which the author whose other work is cited together with the
+paper most often gets most of the credit (\file{code/build\_shares.py}). Weights are scaled so that
+an author's papers still add up to their number.
+
+\begin{table}[h]\centering
+\input{table_credit}
+\caption{Sharing the credit for papers with several authors.}
+\end{table}
+
+Sharing credit does not help; if anything it is slightly worse. This is one field with small teams,
+and says nothing about fields where papers have 50 authors.
+
+\subsection{Who is who}\label{sec:names}
+
+INSPIRE's author identifiers are curated, and almost every authorship on a theory paper has one.
+The errors that remain would be of two kinds: one person under two identifiers, or two people under
+one. We cannot measure them from the data. What we can do is the cruder thing, which is what was
+available before identifiers: call two authorships the same person when surname and first initial
+agree. That merges different people on a large scale: 12.5\% of such names are used by more than
+one identifier, covering 30\% of all authorships, and a quarter of our 3,086 authors share their
+name with another identifier. It gives 3,256 ``authors'' with 25 or more papers.
+
+Even so, the row ``authors by name'' in Table~\ref{tab:choices} is within two points of the first row
+for every measure. The conclusions do not depend on fine points of telling authors apart.
+
+\section{How many papers does it take?}
+
+Deciles of the average, as above. Bayes reads the first $n$ papers of a career in the order they
+were written, and we ask how often the most likely decile is the right one
+(\file{code/how\_many\_papers.py}).
+
+\begin{table}[h]\centering
+\begin{tabular}{rrrr}
+\toprule
+First $n$ papers & Authors with $n$ or more & Right decile & Right or one off \\
+\midrule
+1 & 3,086 & 15.4\% & 34.3\% \\
+3 & 3,086 & 18.6\% & 42.5\% \\
+10 & 3,086 & 26.6\% & 57.3\% \\
+25 & 3,086 & 41.0\% & 80.4\% \\
+50 & 1,242 & 48.5\% & 88.7\% \\
+100 & 275 & 58.5\% & 92.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Telling a scientist of the top decile from one of decile 5 is much easier: with three papers from
+each the call is right 75\% of the time, with ten papers 89\%, with 25 papers 98\%.
+
+\textbf{The single physicist.} The physicist in the animated figure was chosen by rule
+(\file{code/one\_physicist.py}): among the 196 authors with 100 to 150 papers, those in deciles 4--8
+by average whose first 100 papers make Bayes at least 80\% sure of that decile (true for 30\% of
+the 196; the median is 66\%), and among the six that qualify, the one whose probability of the
+right decile falls back least on the way. So it is a clear case, as the post says.
+
+\section{Hirsch's test}
+
+Hirsch (PNAS 2007) took 50 physicists who started around 1980, measured them after 12 years, and
+correlated the measures with what the papers of years 13--24 had achieved by the end of year 24. We
+repeat this with everyone whose first theory paper is from 1970 to mid-1997 and who wrote ten or
+more papers in the first 12 years: 2,536 scientists, of whom 523 started in 1978--82 like his. Counts
+are plain citation counts from all of INSPIRE at the end of year 12 and year 24, as his were; those
+who stopped publishing count as zero (\file{code/hirsch.py}).
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrr}
+\toprule
+Correlation & Hirsch, 50 & Started 1978--82, 523 & Everyone, 2,536 \\
+\midrule
+$h$ $\to$ citations to later papers (square root) & 0.60 & 0.61 & 0.64 \\
+Number of papers $\to$ same & 0.46 & 0.60 & 0.59 \\
+Average $\to$ same & 0.21 & 0.34 & 0.35 \\
+Number of papers $\to$ number of later papers & 0.43 & 0.72 & 0.66 \\
+Average $\to$ average of later papers & 0.23 & 0.44 & \\
+\quad only those with five or more later papers &  & 0.59 & 0.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Counting papers (the ``$s$-index'' of the post) predicts the citations to later papers as well as
+$h$ does. In 4,000 random samples of 50 from the 523, $h$ beats the number of papers in 49\%, and
+by Hirsch's margin of 0.14 or more in 12\%. For the average against the later average, 18\% of
+samples of 50 give his 0.23 or less.
+
+Two checks. The field grows, so those who start later have more citations both early and late,
+which could inflate any correlation; measuring everybody against those who started within a year
+of them changes no number in the first three rows by more than 0.02. And with five-year counts and
+the year out, or year and topic out, $h$ and the number of papers stay ahead for later citations
+(0.68 and 0.59; 0.64 and 0.58), while for how well the later papers are cited the average is ahead
+of $h$ (0.63 against 0.52; 0.51 against 0.43).
+
+\section{Where the numbers in the post come from}\label{sec:trace}
+
+\begingroup\small
+\begin{tabular}{p{7.4cm}p{2.6cm}p{4.2cm}}
+\toprule
+In the post & Computed & File in \file{results/} \\
+\midrule
+3,086 physicists with at least 25 papers & 3,086 & \file{check\_data.txt} \\
+Game: right 19\% after three papers, 27\% after ten, just under half after 50 & 18.6, 26.6, 48.5 & \file{how\_many\_papers.txt} \\
+Eight citations or fewer: 82\% of papers in the lowest decile, 12\% in the highest & 82.2, 12.5 & \file{groups.txt} \\
+One physicist, decile 8: 20\% after 20 papers, 37\% after 50, 84\% after 100; typical 66\% & 20, 37, 84; 66 & \file{one\_physicist.txt} \\
+Same physicist, $h$-index: 4\% on the decile $h$ gives & 4 (86 on decile 9) & \file{one\_physicist.txt} \\
+Diagonal: surname about 10, papers per year 14, $h$ 29, best paper 41, median 53, average 55 & 10.0, 14.4, 28.9, 40.8, 53.3, 54.7 & \file{matrices\_year.txt} \\
+Average: 93 of 100 in the right or a neighbouring decile & 92.4 & \file{matrices\_year.txt} \\
+Entropy gives the same ranking (footnote) & Table~\ref{tab:main} & \file{matrices\_year.txt} \\
+Topic out: every measure worse, same order & Table~\ref{tab:choices} & \file{matrices\_t100.txt} \\
+$h$ in the middle: deciles 4--8, and 5--6 & 17, 14, 12, 14, 14 & \file{matrices\_year.txt} \\
+Hirsch: 523 theorists; $h$ 0.61, average 0.34, $s$-index 0.60 & 523; 0.61, 0.34, 0.60 & \file{hirsch.txt}, 3 and 6 \\
+Samples of 50: the winner is a coin flip & 49\% & \file{hirsch.txt}, 6 \\
+Papers $\to$ later papers 0.72 & 0.72 & \file{hirsch.txt}, 3 \\
+Average $\to$ later average 0.44; 0.59 for those who kept publishing & 0.44, 0.59 & \file{hirsch.txt}, 5 \\
+His 0.23 or lower about 20\% of the time & 18\% & \file{hirsch.txt}, 5 \\
+50 papers: within one decile about 90\% of the time; the exact decile a coin flip & 88.7, 48.5 & \file{how\_many\_papers.txt} \\
+Footnote: one paper in 29 gets 100+, one in 1,200 gets 500+; one in 3 million against one in 21 million; roughly eight times & 29.2, 1,237; 2.76 and 21.1 million; 7.7 & \file{groups.txt} \\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\medskip
+Two remarks. The post says 93 of 100 for the average; the sum of the unrounded numbers is 92.4.
+And with the topic out, the surname stays at chance, and median and average change places within
+their tie; everything else is as the post says.
+
+\section{What is different from 2006}
+
+\begin{itemize}\setlength\itemsep{0pt}
+\item Data: INSPIRE in December 2026 instead of SPIRES at the end of 2003.
+\item Citations: the first five years with the year out, instead of all citations to date.
+\item Authors are placed with distributions built from other authors.
+\item The summary is the diagonal of $T$ rather than the entropy $S$; both are in Table~\ref{tab:main}.
+\item The $h$-index is tested as it is used, without dividing by career length; both are shown.
+\end{itemize}
+
+\section*{References}
+\small
+S.~Lehmann, A.~D.~Jackson and B.~E.~Lautrup, Measures for measures, \emph{Nature} \textbf{444}, 1003--1004 (2006).\\
+S.~Lehmann, A.~D.~Jackson and B.~E.~Lautrup, A quantitative analysis of indicators of scientific performance, \emph{Scientometrics} \textbf{76}, 369--390 (2008).\\
+J.~E.~Hirsch, An index to quantify an individual's scientific research output, \emph{PNAS} \textbf{102}, 16569--16572 (2005).\\
+J.~E.~Hirsch, Does the $h$ index have predictive power?, \emph{PNAS} \textbf{104}, 19193--19198 (2007).\\
+H.-W.~Shen and A.-L.~Barab\'asi, Collective credit allocation in science, \emph{PNAS} \textbf{111}, 12325--12330 (2014).
+\end{document}

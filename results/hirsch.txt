@@ -1,0 +1,53 @@
+
+1. Everyone: 2536 scientists, 1553 with 5+ later papers
+   measured after 12 years ->                       h     citations        papers       average        median      mean log
+   citations to later papers, sqrt        0.64 (0.51)   0.60 (0.49)   0.59 (0.55)   0.35 (0.36)   0.34 (0.34)   0.40 (0.36)
+   number of later papers                 0.51 (0.40)   0.43 (0.35)   0.66 (0.57)   0.15 (0.19)   0.14 (0.17)   0.20 (0.19)
+   average of later papers (5+)           0.50 (0.60)   0.54 (0.62)   0.24 (0.32)   0.52 (0.61)   0.52 (0.61)   0.53 (0.63)
+   median of later papers (5+)            0.48 (0.59)   0.51 (0.60)   0.22 (0.30)   0.49 (0.60)   0.51 (0.60)   0.52 (0.62)
+   mean log of later papers (5+)          0.58 (0.61)   0.59 (0.62)   0.30 (0.31)   0.51 (0.61)   0.52 (0.62)   0.65 (0.64)
+
+2. Everyone, against those who started within a year: 2536 scientists, 1553 with 5+ later papers
+   measured after 12 years ->                       h     citations        papers       average        median      mean log
+   citations to later papers, sqrt        0.62 (0.52)   0.58 (0.48)   0.58 (0.56)   0.33 (0.34)   0.30 (0.32)   0.36 (0.32)
+   number of later papers                 0.47 (0.39)   0.40 (0.34)   0.65 (0.58)   0.13 (0.16)   0.09 (0.14)   0.14 (0.14)
+   average of later papers (5+)           0.50 (0.59)   0.53 (0.60)   0.24 (0.32)   0.51 (0.59)   0.52 (0.58)   0.53 (0.61)
+   median of later papers (5+)            0.48 (0.56)   0.51 (0.58)   0.22 (0.29)   0.49 (0.58)   0.50 (0.56)   0.52 (0.60)
+   mean log of later papers (5+)          0.57 (0.59)   0.58 (0.60)   0.29 (0.31)   0.50 (0.59)   0.49 (0.57)   0.63 (0.62)
+
+3. Started 1978-82, as his sample: 523 scientists, 273 with 5+ later papers
+   measured after 12 years ->                       h     citations        papers       average        median      mean log
+   citations to later papers, sqrt        0.61 (0.43)   0.59 (0.41)   0.60 (0.50)   0.34 (0.28)   0.24 (0.25)   0.31 (0.25)
+   number of later papers                 0.44 (0.29)   0.39 (0.27)   0.72 (0.50)   0.11 (0.13)   0.03 (0.08)   0.10 (0.09)
+   average of later papers (5+)           0.53 (0.59)   0.59 (0.58)   0.24 (0.35)   0.59 (0.54)   0.55 (0.55)   0.51 (0.57)
+   median of later papers (5+)            0.52 (0.57)   0.56 (0.57)   0.22 (0.29)   0.52 (0.55)   0.46 (0.56)   0.49 (0.57)
+   mean log of later papers (5+)          0.60 (0.57)   0.63 (0.58)   0.30 (0.32)   0.52 (0.55)   0.43 (0.56)   0.60 (0.58)
+
+4. Everyone, five-year citations, year out: 2536 scientists, 1553 with 5+ later papers
+   measured after 12 years ->                       h     citations        papers       average        median      mean log
+   citations to later papers, sqrt        0.68 (0.56)   0.66 (0.54)   0.59 (0.55)   0.45 (0.39)   0.41 (0.37)   0.43 (0.39)
+   number of later papers                 0.55 (0.46)   0.49 (0.41)   0.66 (0.57)   0.21 (0.22)   0.17 (0.19)   0.21 (0.21)
+   average of later papers (5+)           0.52 (0.57)   0.60 (0.63)   0.25 (0.30)   0.63 (0.66)   0.61 (0.63)   0.57 (0.65)
+   median of later papers (5+)            0.50 (0.55)   0.57 (0.60)   0.22 (0.26)   0.61 (0.64)   0.61 (0.63)   0.57 (0.63)
+   mean log of later papers (5+)          0.57 (0.57)   0.62 (0.63)   0.27 (0.28)   0.60 (0.66)   0.59 (0.64)   0.67 (0.65)
+
+4. Everyone, five-year citations, year and topic out: 2536 scientists, 1553 with 5+ later papers
+   measured after 12 years ->                       h     citations        papers       average        median      mean log
+   citations to later papers, sqrt        0.64 (0.54)   0.61 (0.51)   0.58 (0.53)   0.34 (0.33)   0.30 (0.29)   0.35 (0.32)
+   number of later papers                 0.56 (0.48)   0.49 (0.43)   0.66 (0.57)   0.15 (0.19)   0.12 (0.15)   0.17 (0.18)
+   average of later papers (5+)           0.43 (0.46)   0.49 (0.52)   0.18 (0.22)   0.51 (0.54)   0.50 (0.51)   0.50 (0.54)
+   median of later papers (5+)            0.40 (0.44)   0.45 (0.50)   0.14 (0.18)   0.48 (0.53)   0.49 (0.52)   0.49 (0.54)
+   mean log of later papers (5+)          0.47 (0.46)   0.52 (0.51)   0.20 (0.20)   0.51 (0.55)   0.49 (0.53)   0.57 (0.55)
+
+5. Samples of 50 from those who started 1978-82 (5,000 samples)
+   h -> later citations         all 523: 0.61; samples of 50: median 0.59, 95% [0.29, 0.79]; Hirsch found 0.60; at or below that in 52%
+   average -> later citations   all 523: 0.34; samples of 50: median 0.34, 95% [-0.04, 0.68]; Hirsch found 0.21; at or below that in 29%
+   papers -> later citations    all 523: 0.60; samples of 50: median 0.60, 95% [0.30, 0.81]; Hirsch found 0.46; at or below that in 16%
+   average -> later average     all 523: 0.44; samples of 50: median 0.44, 95% [0.04, 0.81]; Hirsch found 0.23; at or below that in 18%
+   h -> later h                 all 523: 0.58; samples of 50: median 0.56, 95% [0.23, 0.78]; Hirsch found 0.61; at or below that in 63%
+   average -> later average among the 273 with 5+ later papers: 0.59
+
+6. The s-index (number of papers) against h
+   started 1978-82, 523: later citations against h 0.61, papers 0.60, citations 0.59, average 0.34; later papers against h 0.44, papers 0.72
+   everyone, 2536: later citations against h 0.64, papers 0.59, citations 0.60, average 0.35; later papers against h 0.51, papers 0.66
+   4,000 samples of 50 from 1978-82: h beats papers in 49%; by Hirsch's margin (0.14) or more in 12%

@@ -1,0 +1,9 @@
+196 authors with 100-150 papers. After 100 papers, the probability of their own decile by average: median 66% (typical); 80% or more for 30%. 6 fit the rule.
+
+The chosen physicist: probability (%) of the decile the measure puts them in, after n papers
+                   decile    1    2    5   10   20   30   50   75  100    after 100 papers, deciles 1-10
+Papers per year         8   10   10   13   12   16   16    9    8    5      0   0   0   0   0   0   1   5  13  81
+h-index                10    8    6   16    4    3   54   58   23    4      0   0   0   0   0   0   1   9  86   4
+Best paper              9    9    8   16    8   10   44   55   55   44      0   0   0   0   0   0   3  53  44   0
+Median                  8   10    9   19   13   18   40   47   67   80      0   0   0   0   0   0   8  80  11   0
+Average                 8   10   10   22   14   20   35   37   59   84      0   0   0   0   0   0   6  84  10   0

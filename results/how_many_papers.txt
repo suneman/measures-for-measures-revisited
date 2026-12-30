@@ -1,0 +1,12 @@
+3086 authors with 25+ papers, year out, deciles of the average
+
+first n papers   authors   right decile   right or one off   top v decile 5
+             1      3086          15.4%              34.3%          66.8%
+             2      3086          17.8%              39.8%          70.8%
+             3      3086          18.6%              42.5%          74.7%
+             5      3086          21.5%              48.2%          79.2%
+            10      3086          26.6%              57.3%          88.6%
+            25      3086          41.0%              80.4%          98.3%
+            50      1242          48.5%              88.7%
+            75       558          57.2%              92.9%
+           100       275          58.5%              92.4%

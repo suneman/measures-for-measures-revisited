@@ -1,0 +1,22 @@
+1. The data
+   INSPIRE records: 1,913,104; tagged Theory-HEP: 239,604; of these articles with at most ten authors: 200,535; dated before mid-2021: 156,669
+   theory articles with more than ten authors (left out): 251
+   citations (reference -> INSPIRE record): 45,745,387
+   authors with a paper in the analysis: 49,612; with 10+ papers: 7,750; 25+: 3,086; 50+: 1,242; 100+: 275
+
+2. Do citation counts rebuilt from reference lists agree with INSPIRE's own?
+   equal for 99.3% of papers, within one for 100.0%; totals 7,914,557 (rebuilt) and 7,912,846 (INSPIRE)
+   citations dated more than a year BEFORE the cited paper: 0.09%
+
+3. Who cites, and self-citations
+   citations within five years: 2,887,000; from theory papers: 72.3%
+   of those from theory papers, citing and cited paper share an author: 22.2%
+   INSPIRE's own share of self-citations, all years and all citers: 14.4%
+
+4. Who is who
+   authorships on theory papers: 540,741; without an INSPIRE author id: 2
+   author ids: 82,889; names (surname + first initial): 65,329
+   ids written under more than one name: 2.9%
+   names shared by more than one id: 12.5% of names, 29.5% of authorships
+   'authors' with 25+ papers: 3,086 by id, 3,256 by name
+   of the 3,086 by id, 25.8% have a name that is also used by another id

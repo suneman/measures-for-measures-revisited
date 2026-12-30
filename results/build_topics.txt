@@ -1,0 +1,4 @@
+4619988 references from 156603 papers; 11.3% to own papers, dropped; 3746139 kept
+20 topics: 91.6% of papers placed by their references; sizes min 2829, median 6038, max 15046
+100 topics: 91.6% of papers placed by their references; sizes min 244, median 1345, max 3428
+400 topics: 91.6% of papers placed by their references; sizes min 51, median 288, max 2254

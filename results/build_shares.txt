@@ -1,0 +1,2 @@
+340578 author-papers, 85% with co-authors. Among those, share / even share: 10%, 50%, 90% of author-papers = 0.49, 1.00, 1.51; within 10% of an even share: 36%
+authors per paper (author-papers): 1: 15%, 2: 32%, 3: 29%, 4-10: 24%

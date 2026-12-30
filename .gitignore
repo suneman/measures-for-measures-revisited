@@ -1,0 +1,10 @@
+data/*.parquet
+raw/
+.DS_Store
+__pycache__/
+.venv/
+si/*.aux
+si/*.log
+si/*.fls
+si/*.fdb_latexmk
+si/*.out

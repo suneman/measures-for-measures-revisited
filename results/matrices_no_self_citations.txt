@@ -1,0 +1,11 @@
+counts: year; citations: 5 years; authors by id; self-citations out
+3086 authors with 25+ papers, 169015 author-papers
+
+                                     diagonal   (sd)  next door       S   by group
+Surname                                  10.1    0.1       16.2   0.955    15   7   9   6   7  11   8   8   6  24
+Papers per year                          13.6    0.0       19.7   0.907    24  15  11   5   5   6   8   6   8  46
+h-index                                  30.2    0.1       32.9   0.730    70  38  22  16  17  14  13  16  24  71
+Best paper                               36.2    0.1       36.5   0.693    71  44  26  24  23  21  24  24  33  72
+Average                                  54.5    0.0       38.2   0.493    80  64  51  44  40  39  39  48  63  75
+Median                                   54.9    0.2       38.3   0.489    76  61  49  46  43  42  44  50  63  74
+h / career years                         27.0    0.0       31.8   0.810    67  29  20  14  15  11  15  20  24  55

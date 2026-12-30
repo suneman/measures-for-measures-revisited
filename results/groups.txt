@@ -1,0 +1,18 @@
+3086 authors with 25+ papers, 169015 author-papers, year out
+
+sorted by surname: initials A-B, B-D, D-G, G-J, J-L, L-M, M-P, P-S, S-U, U-Z
+   group                            1      2      3      4      5      6      7      8      9     10
+   % of papers with 0-8          40.7   39.0   40.0   39.8   40.4   40.4   38.3   39.4   39.6   35.9
+   % of papers with 33+          21.3   24.0   23.4   24.1   23.3   22.4   24.2   24.2   23.1   27.2
+   citations per paper           23.9   26.1   25.7   26.8   25.7   25.3   26.7   27.3   26.2   29.9
+   distributions of group 1 and group 10 overlap by 94%
+
+sorted by average
+   group                            1      2      3      4      5      6      7      8      9     10
+   % of papers with 0-8          82.2   66.8   56.1   47.8   43.0   36.4   30.1   24.3   18.9   12.5
+   % of papers with 33+           0.9    3.7    6.6   10.4   15.3   20.4   26.3   33.3   42.4   57.9
+   citations per paper            4.7    8.4   11.2   14.2   17.4   21.4   26.0   32.1   41.4   67.3
+   distributions of group 1 and group 10 overlap by 29%
+
+106396 papers. No citations: 1 in 10.3; 100+: 1 in 29.2; 500+: 1 in 1237 (86 papers)
+five random papers: one with 500+ and four with none: 1 in 2,755,638; five with 100+: 1 in 21,103,396; ratio 7.7
